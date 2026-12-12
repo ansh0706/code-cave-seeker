@@ -1,5 +1,4 @@
 #include <stdio.h>
-#include <stdlib.h>
 #include <signal.h>
 
 // Nome e versão do programa
@@ -40,7 +39,6 @@ int main(int argc, char *argv[]) {
 
     unsigned char byte;
     long start = -1, length = 0;
-    long pos = ftell(arq);
 
     while (fread(&byte, 1, 1, arq) == 1) {
 
