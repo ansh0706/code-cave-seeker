@@ -47,7 +47,7 @@ int main(int argc, char *argv[]) {
 	    if (cancelar) {
 	        printf("\n\nAnalise cancelada pelo usuario.\n");
 	        fclose(arq);
-	        printf("Obrigado por usar o %s v%s!\n", NOME_PROG, VER_PROG);
+	        printf("Até mais!\n");
 	        return 0;
 	    }
 		
