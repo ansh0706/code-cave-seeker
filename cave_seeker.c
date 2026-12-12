@@ -11,14 +11,13 @@
 #define RESET "\x1b[0m"
 
 #define CAVE_SIZE 1024
+volatile sig_atomic_t cancelar = 0;
 
 // Trata o encerramento pelo teclado
 //==================================
 void sair(int sinal) {
-	printf("\n\nAnalise cancelada pelo usuario.\n");
-	printf("Obrigado por usar o %s v%s!\n", NOME_PROG, VER_PROG);
-	(void)sinal;
-	exit(0);
+    cancelar = 1;
+    (void)sinal;
 }
 
 int main(int argc, char *argv[]) {
@@ -44,6 +43,16 @@ int main(int argc, char *argv[]) {
     long pos = ftell(arq);
 
     while (fread(&byte, 1, 1, arq) == 1) {
+
+		// Verifica se o usuario solicitou o cancelamento
+	    //================================================
+	    if (cancelar) {
+	        printf("\n\nAnalise cancelada pelo usuario.\n");
+	        fclose(arq);
+	        printf("Obrigado por usar o %s v%s!\n", NOME_PROG, VER_PROG);
+	        return 0;
+	    }
+		
         if (byte == 0x00) {
             if (start == -1) start = ftell(arq) - 1;  
             length++;
@@ -61,4 +70,3 @@ int main(int argc, char *argv[]) {
     fclose(arq);  
     return 0;
 }
-
